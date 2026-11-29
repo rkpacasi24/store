@@ -1,17 +1,11 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const ClientController = require('../controllers/client.controller');
-const ClientFaceRecognitionController = require('../controllers/clientFaceRecognition.controller');
-const { isEmployee } = require('../middlewares/role.middleware');
+const ProductController = require("../controllers/product.controller");
 
-router.get('/', isEmployee, ClientController.index);
-router.post('/', isEmployee, ClientController.store);
-router.get('/:id', isEmployee, ClientController.show);
-router.put('/:id', isEmployee, ClientController.update);
-router.delete('/:id', isEmployee, ClientController.destroy);
-router.post('/:id/permissions', isEmployee, ClientController.permissions);
-router.get('/:id/asistence-history', ClientController.getCheckinsAndPermissions);
-router.post('/:id/face-register', isEmployee, ClientFaceRecognitionController.register);
-router.post('/face-verify', isEmployee, ClientFaceRecognitionController.verify);
+router.get("/", ProductController.index);
+router.post("/", ProductController.store);
+router.get("/:id", ProductController.show);
+router.put("/:id", ProductController.update);
+router.delete("/:id", ProductController.destroy);  
 
 module.exports = router;

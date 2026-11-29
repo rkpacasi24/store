@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(150) NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
+    name VARCHAR(150),
+    base_price DECIMAL(10, 2),
+    price DECIMAL(10, 2),
     stock INT NOT NULL DEFAULT 0,
     category_id INT,
     company_id INT,

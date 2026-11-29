@@ -1,6 +1,6 @@
 module.exports = (sequelize, DataTypes) => {
-  const Category = sequelize.define(
-    "Category",
+  const Company = sequelize.define(
+    "Company",
     {
       id: {
         type: DataTypes.INTEGER,
@@ -14,7 +14,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     {
-      tableName: "categories",
+      tableName: "companies",
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
@@ -23,9 +23,9 @@ module.exports = (sequelize, DataTypes) => {
     }
   );
 
-  Category.associate = (models) => {
-    Category.hasMany(models.Product, { foreignKey: "category_id" });
+  Company.associate = (models) => {
+    Company.hasMany(models.Product, { foreignKey: "company_id" });
   };
 
-  return Category;
+  return Company;
 };
