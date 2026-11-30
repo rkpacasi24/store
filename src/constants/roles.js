@@ -1,0 +1,6 @@
+const ROLE_ADMIN = "ADMIN";
+const ROLE_SELLER = "SELLER";
+
+const ROLES = [ROLE_ADMIN, ROLE_SELLER];
+
+module.exports = { ROLE_ADMIN, ROLE_SELLER, ROLES };

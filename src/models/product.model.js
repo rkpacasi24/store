@@ -8,20 +8,21 @@ module.exports = (sequelize, DataTypes) => {
         autoIncrement: true,
       },
       name: {
-        type: DataTypes.STRING,
-        allowNull: false,
+        type: DataTypes.STRING(150),
+        allowNull: true,
       },
       base_price: {
         type: DataTypes.DECIMAL(10, 2),
-        allowNull: false,
+        allowNull: true,
       },
       price: {
         type: DataTypes.DECIMAL(10, 2),
-        allowNull: false,
+        allowNull: true,
       },
       stock: {
         type: DataTypes.INTEGER,
         allowNull: false,
+        defaultValue: 0,
       },
       category_id: {
         type: DataTypes.INTEGER,
