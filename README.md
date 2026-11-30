@@ -1,13 +1,13 @@
 # Store API
 
-API REST para gestionar una tienda: empresas, categorías, productos y ventas. Está hecha con **Node.js, Express 5, Sequelize y MySQL**.
+API REST para gestionar una tienda: empresas, categorías, productos y ventas. Está hecha con **Node.js, Express 5, Sequelize y MariaDB**.
 
 > 🚧 **Proyecto en desarrollo.** Ya están implementados los módulos de empresas, categorías y productos. Los de usuarios (con autenticación JWT) y ventas tienen su modelo de datos y se están implementando.
 
 ## Tecnologías
 
 - **Node.js** + **Express 5**
-- **Sequelize** (ORM) + **MySQL**
+- **Sequelize** (ORM) + **MariaDB 12.3 LTS**
 - **Joi** para validar los datos de entrada
 - Migraciones SQL propias con un script de ejecución
 
@@ -46,21 +46,34 @@ Todas las rutas empiezan con `/api`.
 
 ## Cómo ejecutarlo
 
-Requisitos: **Node.js 18 o superior** y **MySQL**.
+Requisitos: **Node.js 20 o superior** y **Docker** (la base de datos MariaDB corre en un contenedor).
 
 ```bash
 git clone https://github.com/rkpacasi24/store.git
 cd store
 npm install
 
-cp .env.example .env    # completa los datos de tu base de datos
+cp .env.example .env    # los valores por defecto ya sirven con Docker
+npm run db:up           # levanta MariaDB en el puerto 3306
 npm run migrate         # crea las tablas
+npm run user:create -- --name "Admin" --email admin@tienda.com --password "clave-segura" --role ADMIN
 npm run dev             # http://localhost:3000/api
 ```
 
+### Base de datos con Docker
+
+| Comando | Qué hace |
+|---|---|
+| `npm run db:up` | Levanta MariaDB en segundo plano |
+| `npm run db:logs` | Muestra los logs de MariaDB |
+| `npm run db:down` | Detiene MariaDB (los datos se conservan) |
+| `docker compose down -v` | Detiene MariaDB y **borra todos los datos** |
+
+El contenedor toma `DB_PORT`, `DB_PASSWORD` y `DB_NAME` del `.env`, así que la API y la base de datos siempre usan los mismos valores.
+
 ## Próximos pasos
 
-- [ ] Registro e inicio de sesión de usuarios con JWT
+- [x] Inicio de sesión de usuarios con JWT (roles ADMIN y SELLER)
 - [ ] Módulo de ventas
 - [ ] Pruebas automatizadas
 - [ ] Frontend en React

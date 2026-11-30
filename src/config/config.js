@@ -1,5 +1,10 @@
 require('dotenv').config();
 
+// A known fallback secret would let anyone sign valid tokens, so production must set its own.
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET must be set in production');
+}
+
 const config = {
     HOST_BE: process.env.HOST_BE || '127.0.0.1',
     PORT_BE: process.env.PORT_BE || 3000,
