@@ -1,0 +1,26 @@
+# Local MariaDB for development. The API runs outside Docker with `npm run dev`.
+# Reads DB_PORT, DB_PASSWORD and DB_NAME from .env, so the API and the database use the same values.
+services:
+  mariadb:
+    image: mariadb:12.3.3
+    container_name: store-mariadb
+    restart: unless-stopped
+    ports:
+      # 3306 on the host, so it does not clash with a local database or the gym one.
+      - '${DB_PORT:-3306}:3306'
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MARIADB_DATABASE: ${DB_NAME:-store}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mariadb_data:
