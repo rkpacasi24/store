@@ -25,12 +25,12 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
       status: {
-        type: DataTypes.STRING,
-        allowNull: false,
+        type: DataTypes.STRING(10),
+        allowNull: true,
       },
       reason_voided: {
-        type: DataTypes.STRING,
-        allowNull: false,
+        type: DataTypes.STRING(255),
+        allowNull: true,
       },
     },
     {
