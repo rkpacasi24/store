@@ -41,7 +41,8 @@ module.exports = (sequelize, DataTypes) => {
   );
 
   User.associate = (models) => {
-    User.hasMany(models.Sale, { foreignKey: "user_id" });
+    User.hasMany(models.Sale, { foreignKey: "user_id", as: "sales" });
+    User.hasMany(models.Shift, { foreignKey: "user_id", as: "shifts" });
   };
 
   return User;

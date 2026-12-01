@@ -17,14 +17,11 @@ exports.index = async (req, res) => {
     const where = {};
 
     if (search) {
-      where[Op.or] = [
-        { name: { [Op.like]: `%${search}%` } },
-        { description: { [Op.like]: `%${search}%` } },
-        { price: { [Op.like]: `%${search}%` } },
-      ];
+      // products has no description column: searching by it made every search fail.
+      where.name = { [Op.like]: `%${search}%` };
     }
 
-    const validSortFields = ["name", "price", "product_type"];
+    const validSortFields = ["name", "price", "stock"];
     const sortField = validSortFields.includes(sort_by)
       ? sort_by
       : "created_at";
@@ -32,7 +29,7 @@ exports.index = async (req, res) => {
     let products, total;
 
     if (withoutPagination) {
-      products = await Product.findAll({ where });
+      products = await Product.findAll({ where, order: orderOption });
       total = products.length;
     } else {
       const result = await Product.findAndCountAll({
