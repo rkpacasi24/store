@@ -2,7 +2,7 @@
 
 API REST para gestionar una tienda: empresas, categorías, productos y ventas. Está hecha con **Node.js, Express 5, Sequelize y MariaDB**.
 
-> 🚧 **Proyecto en desarrollo.** Ya están implementados los módulos de empresas, categorías y productos. Los de usuarios (con autenticación JWT) y ventas tienen su modelo de datos y se están implementando.
+> 🚧 **Proyecto en desarrollo.** Ya están implementados los módulos de empresas, categorías, productos, autenticación JWT y ventas por caja.
 
 ## Tecnologías
 
@@ -43,6 +43,29 @@ Todas las rutas empiezan con `/api`.
 | | `GET` `PUT` `DELETE` | `/category/:id` | Ver, editar y eliminar |
 | Productos | `GET` `POST` | `/product` | Listar y crear |
 | | `GET` `PUT` `DELETE` | `/product/:id` | Ver, editar y eliminar |
+| Métodos de pago | `GET` | `/payment-method` | Métodos activos (`CASH`, `QR`) |
+| Caja | `POST` | `/shift/open` | Abrir caja con saldo inicial por método (si ya hay una abierta, la devuelve) |
+| | `GET` | `/shift/active` | Caja abierta del usuario con sus totales |
+| | `GET` | `/shift` | Listar cajas (`status`, `user_id`, `from`, `to`, `has_discrepancy`) |
+| | `GET` | `/shift/:id` | Detalle con totales y conciliación |
+| | `POST` | `/shift/:id/close` | Cerrar: monto contado por cada método activo |
+| | `GET` | `/shift/:id/sales` | Ventas de la caja (`status=VALID\|VOIDED\|ALL`) |
+| | `GET` `POST` | `/shift/:id/expenses` | Gastos y devoluciones de la caja |
+| | `DELETE` | `/shift/:id/expenses/:expenseId` | Eliminar un gasto (caja abierta) |
+| Ventas | `POST` | `/sale` | Vender en la caja abierta (varios productos, descuenta stock) |
+| | `GET` | `/sale/:id` | Ver una venta |
+| | `PUT` | `/sale/:id/void` | Anular (devuelve el stock) |
+| | `GET` | `/sale/voided` | Anuladas (`refund_pending=true`: por devolver) |
+
+### Ventas por caja
+
+Todas las rutas de caja y ventas piden sesión (`Authorization: Bearer <token>`).
+
+- **Caja (`shifts`)**: cada usuario tiene como mucho una abierta. Solo quien la abrió vende, registra gastos y la cierra. `ADMIN` ve todas las cajas; `SELLER`, solo las suyas.
+- **Venta (`sales` + `sale_items`)**: una venta tiene varios productos, se cobra con un método de pago y va a la caja abierta del usuario. Usa el precio del catálogo, lo guarda en cada ítem y descuenta el stock. Si un producto no existe, no tiene precio o no alcanza el stock, no se registra nada.
+- **Cierre**: se informa el monto contado de cada método activo. Por método se calcula lo esperado (`inicial + ventas - gastos - devoluciones`) y se guarda la conciliación (`shift_reconciliations`) con la diferencia.
+- **Anulación (`sale_voids`)**: repone el stock. La venta de una caja abierta solo la anula su dueño. Un `SELLER` solo anula ventas de sus cajas.
+- **Devolución**: si la venta se anuló con su caja **ya cerrada**, el dinero salió con esa caja. Se devuelve como gasto de la caja abierta (`POST /shift/:id/expenses` con `sale_void_id`), una sola vez y sin superar el total.
 
 ## Cómo ejecutarlo
 

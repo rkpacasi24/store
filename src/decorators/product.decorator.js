@@ -2,10 +2,10 @@ const productDecorator = (product) => {
   const decorated = {
     id: product.id,
     name: product.name,
-    description: product.description,
-    price: product.price,
-    product_type: product.product_type,
-    status: product.status,
+    base_price: product.base_price === null ? null : Number(product.base_price),
+    price: product.price === null ? null : Number(product.price),
+    stock: product.stock,
+    category_id: product.category_id,
   };
 
   return decorated;
