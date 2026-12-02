@@ -8,7 +8,7 @@ const formatJoiError = (joiError) => {
   }
 
   joiError.details.forEach((detail) => {
-    const field = detail.path[detail.path.length - 1];
+    const field = detail.path[detail.path.length - 1] ?? "body";
     const message = formatMessage(detail);
 
     if (!errors[field]) {

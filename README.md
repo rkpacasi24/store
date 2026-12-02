@@ -43,6 +43,10 @@ Todas las rutas empiezan con `/api`.
 | | `GET` `PUT` `DELETE` | `/category/:id` | Ver, editar y eliminar |
 | Productos | `GET` `POST` | `/product` | Listar y crear |
 | | `GET` `PUT` `DELETE` | `/product/:id` | Ver, editar y eliminar |
+| Usuarios (solo `ADMIN`) | `GET` `POST` | `/user` | Listar (`search`, `role`, `trashed=with\|only` para incluir los desactivados, `sort_by`, `order`) y crear |
+| | `GET` `PUT` | `/user/:id` | Ver y editar (nombre, email, rol, contraseña) |
+| | `DELETE` | `/user/:id` | Desactivar (no se borra: sus ventas y cajas se conservan) |
+| | `PUT` | `/user/:id/restore` | Reactivar |
 | Métodos de pago | `GET` | `/payment-method` | Métodos activos (`CASH`, `QR`) |
 | Caja | `POST` | `/shift/open` | Abrir caja con saldo inicial por método (si ya hay una abierta, la devuelve) |
 | | `GET` | `/shift/active` | Caja abierta del usuario con sus totales |
