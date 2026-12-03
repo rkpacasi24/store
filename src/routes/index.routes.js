@@ -8,6 +8,7 @@ const companyRoutes = require('./company.routes');
 const shiftRoutes = require('./shift.routes');
 const saleRoutes = require('./sale.routes');
 const paymentMethodRoutes = require('./paymentMethod.routes');
+const userRoutes = require('./user.routes');
 
 router.use('/auth', authRoutes);
 router.use('/category', categoryRoutes);
@@ -16,6 +17,7 @@ router.use('/product', productRoutes);
 router.use('/shift', shiftRoutes);
 router.use('/sale', saleRoutes);
 router.use('/payment-method', paymentMethodRoutes);
+router.use('/user', userRoutes);
 
 
 router.use('/', (req, res) => {
