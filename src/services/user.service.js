@@ -47,7 +47,10 @@ const listUsers = async ({ search, role, trashed, sort_by, order }, { limit, off
   return User.findAndCountAll({
     where,
     paranoid: !trashed,
-    order: [[sort_by, order], ["id", order]],
+    order: [
+      [sort_by, order],
+      ["id", order],
+    ],
     limit,
     offset,
   });

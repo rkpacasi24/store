@@ -64,7 +64,10 @@ exports.voided = async (req, res) => {
       Sale.findAll({
         where,
         include: SaleService.saleIncludes(),
-        order: [["updated_at", "DESC"], ["id", "DESC"]],
+        order: [
+          ["updated_at", "DESC"],
+          ["id", "DESC"],
+        ],
         limit,
         offset,
       }),

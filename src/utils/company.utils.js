@@ -1,8 +1,8 @@
 const { Company } = require("../models");
 
 const isUniqueCompanyName = (currentId = null) => {
-    console.log(currentId);
-    
+  console.log(currentId);
+
   return async function (value, helpers) {
     if (!value) return value;
 

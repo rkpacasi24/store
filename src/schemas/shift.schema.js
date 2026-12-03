@@ -34,11 +34,14 @@ const shiftExpenseSchema = Joi.object({
   amount: Joi.number().precision(2).min(0.01).required(),
   sale_void_id: Joi.number().integer().positive().allow(null),
   // A refund writes its own description.
-  description: Joi.string().trim().max(255).when("sale_void_id", {
-    is: Joi.number().required(),
-    then: Joi.optional().allow(""),
-    otherwise: Joi.required(),
-  }),
+  description: Joi.string()
+    .trim()
+    .max(255)
+    .when("sale_void_id", {
+      is: Joi.number().required(),
+      then: Joi.optional().allow(""),
+      otherwise: Joi.required(),
+    }),
 });
 
 module.exports = { paymentMethodCode, openShiftSchema, closeShiftSchema, shiftExpenseSchema };

@@ -1,7 +1,7 @@
 const categoryDecorator = (category) => {
   const decorated = {
     id: category.id,
-    name: category.name
+    name: category.name,
   };
   return decorated;
 };

@@ -1,14 +1,4 @@
-const {
-  sequelize,
-  Sale,
-  SaleItem,
-  SaleVoid,
-  Shift,
-  ShiftExpense,
-  Product,
-  PaymentMethod,
-  User,
-} = require("../models");
+const { sequelize, Sale, SaleItem, SaleVoid, Shift, ShiftExpense, Product, PaymentMethod, User } = require("../models");
 const SaleErrors = require("../errors/sale.errors");
 const ShiftErrors = require("../errors/shift.errors");
 const { SHIFT_STATUS_OPEN, SALE_STATUS_VALID, SALE_STATUS_VOIDED } = require("../constants/sales");

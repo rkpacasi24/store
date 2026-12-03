@@ -64,7 +64,10 @@ exports.index = async (req, res) => {
       ShiftExpense.findAndCountAll({
         where,
         include: [{ model: SaleVoid, as: "saleVoid" }],
-        order: [["created_at", "DESC"], ["id", "DESC"]],
+        order: [
+          ["created_at", "DESC"],
+          ["id", "DESC"],
+        ],
         limit,
         offset,
       }),

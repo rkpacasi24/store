@@ -42,7 +42,10 @@ const listProducts = async ({ search, category_id, trashed, withoutPagination, s
     where,
     include: [withCategory],
     paranoid: !trashed,
-    order: [[sort_by, order], ["id", order]],
+    order: [
+      [sort_by, order],
+      ["id", order],
+    ],
   };
 
   if (withoutPagination) {
