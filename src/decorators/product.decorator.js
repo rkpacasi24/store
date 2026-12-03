@@ -1,14 +1,19 @@
-const productDecorator = (product) => {
-  const decorated = {
-    id: product.id,
-    name: product.name,
-    base_price: product.base_price === null ? null : Number(product.base_price),
-    price: product.price === null ? null : Number(product.price),
-    stock: product.stock,
-    category_id: product.category_id,
-  };
+const toNumber = (value) => (value === null || value === undefined ? null : Number(value));
 
-  return decorated;
-};
+// Shape the front expects for a product (sale screen and admin list).
+// Soft delete is the only state: deleted_at is null while the product is active.
+const productDecorator = (product) => ({
+  id: product.id,
+  name: product.name,
+  base_price: toNumber(product.base_price),
+  price: toNumber(product.price),
+  stock: product.stock,
+  category_id: product.category_id,
+  // Only when the query included it.
+  ...(product.Category !== undefined && {
+    category: product.Category ? { id: product.Category.id, name: product.Category.name } : null,
+  }),
+  deleted_at: product.deleted_at ?? null,
+});
 
 module.exports = productDecorator;
