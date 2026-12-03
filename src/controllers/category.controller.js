@@ -17,9 +17,7 @@ exports.index = async (req, res) => {
   try {
     const where = search ? { name: { [Op.like]: `%${search}%` } } : {};
     const validSortFields = ["name"];
-    const sortField = validSortFields.includes(sort_by)
-      ? sort_by
-      : "created_at";
+    const sortField = validSortFields.includes(sort_by) ? sort_by : "created_at";
     const orderOption = [[sortField, order]];
     let categories, total;
 
@@ -50,9 +48,7 @@ exports.index = async (req, res) => {
 
     res.status(200).json(response);
   } catch (error) {
-    res
-      .status(422)
-      .json({ error: "Error fetching categories", details: error.message });
+    res.status(422).json({ error: "Error fetching categories", details: error.message });
   }
 };
 
@@ -61,11 +57,10 @@ exports.show = async (req, res) => {
     const { id } = req.params;
     const category = await Category.findByPk(id);
 
-    if (!category)
-      res.status(404).json({ message: `No query result for models category` });
+    if (!category) res.status(404).json({ message: `No query result for models category` });
     res.status(200).json({ data: categoryDecorator(category) });
   } catch (error) {
-    res.status(422).json({ error: "Error fetching category", details: error.message  });
+    res.status(422).json({ error: "Error fetching category", details: error.message });
   }
 };
 
@@ -83,9 +78,7 @@ exports.store = async (req, res) => {
     if (error.isJoi) {
       res.status(422).json(formatJoiError(error));
     }
-    res
-      .status(422)
-      .json({ error: "Error creating category", details: error.message });
+    res.status(422).json({ error: "Error creating category", details: error.message });
   }
 };
 
@@ -107,9 +100,7 @@ exports.update = async (req, res) => {
     if (error.isJoi) {
       res.status(422).json(formatJoiError(error));
     }
-    res
-      .status(422)
-      .json({ error: "Error updating category", details: error.message });
+    res.status(422).json({ error: "Error updating category", details: error.message });
   }
 };
 
@@ -123,8 +114,6 @@ exports.destroy = async (req, res) => {
     await Category.destroy({ where: { id } });
     res.status(201).json({ data: categoryDecorator(categoryBackup) });
   } catch (err) {
-    res
-      .status(500)
-      .json({ error: "Error deleting category", details: err.message });
+    res.status(500).json({ error: "Error deleting category", details: err.message });
   }
 };

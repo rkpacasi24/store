@@ -17,9 +17,7 @@ exports.index = async (req, res) => {
   try {
     const where = search ? { name: { [Op.like]: `%${search}%` } } : {};
     const validSortFields = ["name"];
-    const sortField = validSortFields.includes(sort_by)
-      ? sort_by
-      : "created_at";
+    const sortField = validSortFields.includes(sort_by) ? sort_by : "created_at";
     const orderOption = [[sortField, order]];
     let companies, total;
 
@@ -50,9 +48,7 @@ exports.index = async (req, res) => {
 
     res.status(200).json(response);
   } catch (error) {
-    res
-      .status(422)
-      .json({ error: "Error fetching companies", details: error.message });
+    res.status(422).json({ error: "Error fetching companies", details: error.message });
   }
 };
 
@@ -61,15 +57,10 @@ exports.show = async (req, res) => {
     const { id } = req.params;
     const company = await Company.findByPk(id);
 
-    if (!company)
-      return res
-        .status(404)
-        .json({ message: `No query result for models company` });
+    if (!company) return res.status(404).json({ message: `No query result for models company` });
     return res.status(200).json({ data: companyDecorator(company) });
   } catch (error) {
-    return res
-      .status(422)
-      .json({ error: "Error fetching company", details: error.message });
+    return res.status(422).json({ error: "Error fetching company", details: error.message });
   }
 };
 
@@ -84,14 +75,12 @@ exports.store = async (req, res) => {
     const newcompany = await Company.create(value);
     console.log(newcompany);
 
-   return res.status(201).json({ data: companyDecorator(newcompany) });
+    return res.status(201).json({ data: companyDecorator(newcompany) });
   } catch (error) {
     if (error.isJoi) {
       return res.status(422).json(formatJoiError(error));
     }
-    return res
-      .status(422)
-      .json({ error: "Error creating company", details: error.message });
+    return res.status(422).json({ error: "Error creating company", details: error.message });
   }
 };
 
@@ -114,9 +103,7 @@ exports.update = async (req, res) => {
     if (error.isJoi) {
       return res.status(422).json(formatJoiError(error));
     }
-    return res
-      .status(422)
-      .json({ error: "Error updating company", details: error.message });
+    return res.status(422).json({ error: "Error updating company", details: error.message });
   }
 };
 
@@ -130,8 +117,6 @@ exports.destroy = async (req, res) => {
     await Company.destroy({ where: { id } });
     return res.status(201).json({ data: companyDecorator(companyBackup) });
   } catch (err) {
-    return res
-      .status(500)
-      .json({ error: "Error deleting company", details: err.message });
+    return res.status(500).json({ error: "Error deleting company", details: err.message });
   }
 };

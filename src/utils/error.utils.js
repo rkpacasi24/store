@@ -24,9 +24,7 @@ const formatJoiError = (joiError) => {
 
   let message = firstMessage;
   if (fields.length > 1) {
-    message += ` (and ${fields.length - 1} more error${
-      fields.length - 1 > 1 ? "s" : ""
-    })`;
+    message += ` (and ${fields.length - 1} more error${fields.length - 1 > 1 ? "s" : ""})`;
   }
 
   return {
@@ -65,9 +63,7 @@ function formatMessage(detail) {
     case "number.max":
       return `The ${field} must not be greater than ${detail.context.limit}.`;
     case "any.only":
-      return `The ${field} must be one of: ${detail.context.valids.join(
-        ", "
-      )}.`;
+      return `The ${field} must be one of: ${detail.context.valids.join(", ")}.`;
     case "date.base":
       return `The ${field} must be a valid date.`;
     case "boolean.base":

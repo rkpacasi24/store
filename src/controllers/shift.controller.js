@@ -44,11 +44,7 @@ exports.active = async (req, res) => {
 
 exports.close = async (req, res) => {
   try {
-    const { shift, reconciliations, totals } = await ShiftService.closeShift(
-      req.user,
-      Number(req.params.id),
-      req.body
-    );
+    const { shift, reconciliations, totals } = await ShiftService.closeShift(req.user, Number(req.params.id), req.body);
     return res.status(200).json({
       data: shiftDecorator(shift, { reconciliations, totals: ShiftService.totalsToResponse(totals) }),
     });
@@ -124,7 +120,16 @@ exports.sales = async (req, res) => {
 
     const [total, rows] = await Promise.all([
       Sale.count({ where }),
-      Sale.findAll({ where, include: saleIncludes(), order: [["created_at", "DESC"], ["id", "DESC"]], limit, offset }),
+      Sale.findAll({
+        where,
+        include: saleIncludes(),
+        order: [
+          ["created_at", "DESC"],
+          ["id", "DESC"],
+        ],
+        limit,
+        offset,
+      }),
     ]);
 
     return res.status(200).json(paginated({ data: rows.map(saleDecorator), total, page, limit }));

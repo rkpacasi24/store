@@ -1,7 +1,7 @@
 const companyDecorator = (company) => {
   const decorated = {
     id: company.id,
-    name: company.name
+    name: company.name,
   };
   return decorated;
 };

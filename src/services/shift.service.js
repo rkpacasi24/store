@@ -1,20 +1,8 @@
 const { fn, col, Op } = require("sequelize");
-const {
-  sequelize,
-  Shift,
-  Sale,
-  ShiftExpense,
-  ShiftReconciliation,
-  PaymentMethod,
-} = require("../models");
+const { sequelize, Shift, Sale, ShiftExpense, ShiftReconciliation, PaymentMethod } = require("../models");
 const ShiftErrors = require("../errors/shift.errors");
 const { ROLE_ADMIN } = require("../constants/roles");
-const {
-  SHIFT_STATUS_OPEN,
-  SHIFT_STATUS_CLOSED,
-  SALE_STATUS_VALID,
-  SALE_STATUS_VOIDED,
-} = require("../constants/sales");
+const { SHIFT_STATUS_OPEN, SHIFT_STATUS_CLOSED, SALE_STATUS_VALID, SALE_STATUS_VOIDED } = require("../constants/sales");
 const { toCents, centsToStorage, centsToNumber } = require("../utils/money.utils");
 
 // ── Access ──────────────────────────────────────────────────────────────────
@@ -28,8 +16,7 @@ const isShiftOwner = (user, shift) => shift.user_id === user.id;
 const canViewShift = (user, shift) => isAdmin(user) || isShiftOwner(user, shift);
 
 // Where clause limited to what `user` may see.
-const visibleShiftsWhere = (user, where = {}) =>
-  isAdmin(user) ? where : { ...where, user_id: user.id };
+const visibleShiftsWhere = (user, where = {}) => (isAdmin(user) ? where : { ...where, user_id: user.id });
 
 const findVisibleShift = async (user, id) => {
   const shift = await Shift.findByPk(id);
@@ -56,8 +43,7 @@ const assertActiveMethods = (codes, activeMethods) => {
 
 // ── Totals ──────────────────────────────────────────────────────────────────
 
-const sumByMethod = (rows) =>
-  Object.fromEntries(rows.map((row) => [row.payment_method_code, toCents(row.total)]));
+const sumByMethod = (rows) => Object.fromEntries(rows.map((row) => [row.payment_method_code, toCents(row.total)]));
 
 /**
  * Money of the shift per payment method, in cents:
@@ -175,11 +161,12 @@ const openShift = async (user, { initial_balance }) => {
   if (existing) return { shift: existing, created: false };
 
   const activeMethods = await getActivePaymentMethods();
-  assertActiveMethods(initial_balance.map((item) => item.payment_method_code), activeMethods);
-
-  const provided = Object.fromEntries(
-    initial_balance.map((item) => [item.payment_method_code, toCents(item.amount)])
+  assertActiveMethods(
+    initial_balance.map((item) => item.payment_method_code),
+    activeMethods
   );
+
+  const provided = Object.fromEntries(initial_balance.map((item) => [item.payment_method_code, toCents(item.amount)]));
   const normalizedBalance = activeMethods.map((method) => ({
     payment_method_code: method.code,
     amount: centsToNumber(provided[method.code] || 0),
@@ -216,9 +203,7 @@ const closeShift = async (user, id, { report, closing_notes }) =>
 
     const activeMethods = await getActivePaymentMethods(transaction);
     const reportedCodes = report.map((item) => item.payment_method_code);
-    const missing = activeMethods
-      .map((method) => method.code)
-      .filter((code) => !reportedCodes.includes(code));
+    const missing = activeMethods.map((method) => method.code).filter((code) => !reportedCodes.includes(code));
     if (missing.length) throw ShiftErrors.missingPaymentMethods(missing);
 
     const totals = await getShiftTotals(shift, transaction);

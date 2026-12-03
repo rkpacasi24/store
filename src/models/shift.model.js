@@ -35,7 +35,7 @@ module.exports = (sequelize, DataTypes) => {
         // MariaDB stores JSON as LONGTEXT, so the driver hands back a string.
         get() {
           const value = this.getDataValue("initial_balance");
-          return typeof value === "string" ? JSON.parse(value) : value ?? [];
+          return typeof value === "string" ? JSON.parse(value) : (value ?? []);
         },
       },
       total_discrepancy: {

@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     ports:
       # 3306 on the host, so it does not clash with a local database or the gym one.
-      - '${DB_PORT:-3306}:3306'
+      - "${DB_PORT:-3306}:3306"
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-root}
       MARIADB_DATABASE: ${DB_NAME:-store}
@@ -17,7 +17,7 @@ services:
     volumes:
       - mariadb_data:/var/lib/mysql
     healthcheck:
-      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 10

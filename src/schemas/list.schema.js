@@ -1,9 +1,12 @@
 const Joi = require("joi");
 const { SHIFT_STATUSES, SALE_STATUSES } = require("../constants/sales");
 
-const date = () => Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).messages({
-  "string.pattern.base": "The {#label} must be a date in YYYY-MM-DD format.",
-});
+const date = () =>
+  Joi.string()
+    .pattern(/^\d{4}-\d{2}-\d{2}$/)
+    .messages({
+      "string.pattern.base": "The {#label} must be a date in YYYY-MM-DD format.",
+    });
 
 const pagination = {
   page: Joi.number().integer().min(1),
@@ -12,7 +15,9 @@ const pagination = {
 
 const listShiftsSchema = Joi.object({
   ...pagination,
-  status: Joi.string().uppercase().valid(...SHIFT_STATUSES),
+  status: Joi.string()
+    .uppercase()
+    .valid(...SHIFT_STATUSES),
   user_id: Joi.number().integer().positive(),
   from: date(),
   to: date(),
@@ -21,7 +26,10 @@ const listShiftsSchema = Joi.object({
 
 const listShiftSalesSchema = Joi.object({
   ...pagination,
-  status: Joi.string().uppercase().valid(...SALE_STATUSES, "ALL").default("ALL"),
+  status: Joi.string()
+    .uppercase()
+    .valid(...SALE_STATUSES, "ALL")
+    .default("ALL"),
 });
 
 const listVoidedSalesSchema = Joi.object({

@@ -4,7 +4,10 @@ const { ROLES } = require("../constants/roles");
 const name = () => Joi.string().trim().max(100);
 const email = () => Joi.string().trim().lowercase().email().max(255);
 const password = () => Joi.string().min(8).max(72); // bcrypt ignores bytes past 72
-const role = () => Joi.string().uppercase().valid(...ROLES);
+const role = () =>
+  Joi.string()
+    .uppercase()
+    .valid(...ROLES);
 
 const createUserSchema = Joi.object({
   name: name().required(),
