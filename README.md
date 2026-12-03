@@ -102,6 +102,15 @@ npm run dev             # http://localhost:3000/api
 
 El contenedor toma `DB_PORT`, `DB_PASSWORD` y `DB_NAME` del `.env`, así que la API y la base de datos siempre usan los mismos valores.
 
+### Formato
+
+El código se formatea con Prettier (`.prettierrc.json`). En VS Code instala la extensión recomendada **Prettier** y se formatea al guardar.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run format` | Formatea todo el código |
+| `npm run format:check` | Solo revisa el formato, sin cambiar nada |
+
 ## Próximos pasos
 
 - [x] Inicio de sesión de usuarios con JWT (roles ADMIN y SELLER)
